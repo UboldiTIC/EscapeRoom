@@ -1,0 +1,486 @@
+/* =============================================
+   VARIABLES GLOBALES
+============================================= */
+:root {
+  --bg:       #0a0a0f;
+  --panel:    #111118;
+  --border:   #2a2a3a;
+  --accent:   #00e5ff;
+  --accent2:  #ff3c6e;
+  --gold:     #ffd600;
+  --text:     #e0e0f0;
+  --muted:    #555570;
+  --glow:     0 0 24px rgba(0,229,255,0.35);
+  --glow-red: 0 0 24px rgba(255,60,110,0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Grid de fondo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =============================================
+   CONTENEDOR PRINCIPAL
+============================================= */
+.container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: min(480px, 92vw);
+}
+
+/* =============================================
+   ENCABEZADO
+============================================= */
+.header { text-align: center; }
+
+.header h1 {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  line-height: 1;
+}
+
+.header p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   PANEL CENTRAL
+============================================= */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.panel.win {
+  border-color: var(--gold);
+  box-shadow: 0 0 60px rgba(255,214,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.panel.lose {
+  border-color: var(--accent2);
+  box-shadow: 0 0 60px rgba(255,60,110,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* =============================================
+   DISPLAY DEL TIMER
+============================================= */
+.timer-display {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(4rem, 15vw, 6rem);
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  transition: color 0.3s, text-shadow 0.3s;
+  position: relative;
+  line-height: 1;
+}
+
+.timer-display.warning {
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(255,214,0,0.5);
+  animation: pulse-warn 0.7s ease-in-out infinite alternate;
+}
+
+.timer-display.danger {
+  color: var(--accent2);
+  text-shadow: var(--glow-red);
+  animation: pulse-danger 0.4s ease-in-out infinite alternate;
+}
+
+.timer-display.win {
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255,214,0,0.7);
+  animation: none;
+}
+
+@keyframes pulse-warn {
+  from { opacity: 1; }
+  to   { opacity: 0.7; }
+}
+
+@keyframes pulse-danger {
+  from { transform: scale(1);    opacity: 1;   }
+  to   { transform: scale(1.03); opacity: 0.8; }
+}
+
+/* =============================================
+   BARRA DE PROGRESO
+============================================= */
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), #7b61ff);
+  border-radius: 99px;
+  transition: width 1s linear, background 0.5s;
+}
+
+.progress-bar.warning { background: linear-gradient(90deg, var(--gold),    #ff9100); }
+.progress-bar.danger  { background: linear-gradient(90deg, var(--accent2), #ff6b00); }
+
+/* =============================================
+   CONTROLES
+============================================= */
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-start {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(0,229,255,0.35);
+}
+
+.btn-start:hover  { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,229,255,0.5); }
+.btn-start:active { transform: translateY(0); }
+.btn-start:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+/* =============================================
+   ZONA DE CONTRASEÑA
+============================================= */
+.password-zone {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.password-zone.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.password-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.password-input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.password-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.12);
+}
+
+.password-input.error {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(255,60,110,0.15);
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0);   }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px);  }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px);  }
+}
+
+.btn-submit {
+  padding: 12px 18px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-submit:hover { background: var(--accent); color: #000; }
+
+.error-msg {
+  font-size: 0.8rem;
+  color: var(--accent2);
+  min-height: 1em;
+  letter-spacing: 0.04em;
+}
+
+/* =============================================
+   OVERLAY DE RESULTADO
+============================================= */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.5s ease;
+}
+
+.overlay.show { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.overlay-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.trophy {
+  font-size: 7rem;
+  animation: trophy-bounce 0.6s cubic-bezier(.36,.07,.19,.97) both;
+  filter: drop-shadow(0 0 32px rgba(255,214,0,0.7));
+}
+
+@keyframes trophy-bounce {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.92) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.overlay-title {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  text-shadow: 0 0 30px currentColor;
+}
+
+.overlay-title.win  { color: var(--gold); }
+.overlay-title.lose { color: var(--accent2); }
+
+.overlay-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.btn-reset {
+  margin-top: 8px;
+  padding: 14px 36px;
+  border-radius: 10px;
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-reset.win  { background: var(--gold);    color: #000; box-shadow: 0 4px 20px rgba(255,214,0,0.4); }
+.btn-reset.lose { background: var(--accent2); color: #fff; box-shadow: 0 4px 20px rgba(255,60,110,0.4); }
+.btn-reset:hover { transform: translateY(-2px); }
+
+/* =============================================
+   CONFETI
+============================================= */
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0%   { transform: translateY(0) rotate(0deg);    opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* =============================================
+   LLAMAS
+============================================= */
+.flames-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.flames-container.show { opacity: 1; }
+
+.flame {
+  width: 60px;
+  height: 120px;
+  position: relative;
+  animation: flame-sway 1s ease-in-out infinite alternate;
+}
+
+.flame::before,
+.flame::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 20% 20%;
+  animation: flame-flicker 0.5s ease-in-out infinite alternate;
+}
+
+.flame::before {
+  width: 52px;
+  height: 110px;
+  background: radial-gradient(ellipse at 50% 100%, #ff6b00 0%, #ff3c00 40%, #ff0000 70%, transparent 100%);
+  filter: blur(2px);
+}
+
+.flame::after {
+  width: 30px;
+  height: 70px;
+  background: radial-gradient(ellipse at 50% 100%, #ffe066 0%, #ffaa00 50%, transparent 100%);
+  filter: blur(1px);
+  animation-delay: 0.1s;
+}
+
+@keyframes flame-sway {
+  from { transform: rotate(-4deg) scaleX(0.95); }
+  to   { transform: rotate(4deg)  scaleX(1.05); }
+}
+
+@keyframes flame-flicker {
+  from { height: 110px; opacity: 0.9; }
+  to   { height: 125px; opacity: 1;   }
+}
+
+/* Chispas */
+.spark {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffaa00;
+  pointer-events: none;
+  z-index: 91;
+  animation: spark-rise linear forwards;
+}
+
+@keyframes spark-rise {
+  0%   { transform: translateY(0) translateX(0);        opacity: 1; }
+  100% { transform: translateY(-200px) translateX(var(--dx)); opacity: 0; }
+}
+
+/* =============================================
+   INDICADOR DE ESTADO
+============================================= */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  display: inline-block;
+  margin-right: 6px;
+  transition: background 0.3s;
+}
+
+.status-dot.running { background: #00e676; animation: blink 1s infinite; }
+.status-dot.stopped { background: var(--accent2); animation: none; }
+
+@keyframes blink {
+  0%,100% { opacity: 1;   }
+  50%     { opacity: 0.2; }
+}
+
+.status-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

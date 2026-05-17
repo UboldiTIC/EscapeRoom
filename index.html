@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⏱ ESCAPE ROOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============================================
+       CONTENIDO PRINCIPAL
+  ============================================= -->
+  <div class="container">
+
+    <div class="header">
+      <h1>ESCAPE ROOM</h1>
+      <p>Ingresa la contraseña antes de que se acabe el tiempo</p>
+    </div>
+
+    <div class="panel" id="mainPanel">
+
+      <!-- Indicador de estado -->
+      <div style="display:flex; align-items:center; align-self:flex-start;">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Esperando inicio</span>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-display" id="timerDisplay">02:00</div>
+
+      <!-- Barra de progreso -->
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="controls">
+
+        <!-- Botón de inicio -->
+        <button class="btn-start" id="btnStart" onclick="startTimer()">
+          ▶ INICIAR
+        </button>
+
+        <!-- Zona de contraseña -->
+        <div class="password-zone" id="passwordZone">
+          <span class="password-label">Contraseña de detención</span>
+          <div class="password-row">
+            <input
+              type="password"
+              class="password-input"
+              id="passwordInput"
+              placeholder="••••••••"
+              maxlength="32"
+              onkeydown="if(event.key==='Enter') checkPassword()"
+            />
+            <button class="btn-submit" onclick="checkPassword()">OK</button>
+          </div>
+          <span class="error-msg" id="errorMsg"></span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =============================================
+       LLAMAS
+  ============================================= -->
+  <div class="flames-container" id="flamesContainer"></div>
+
+  <!-- =============================================
+       OVERLAY DE VICTORIA
+  ============================================= -->
+  <div class="overlay" id="overlayWin">
+    <div class="overlay-content">
+      <div class="trophy">🏆</div>
+      <div class="overlay-title win">¡GANARON, PUEDEN ESCAPAR!</div>
+      <div class="overlay-sub">Contraseña correcta. ¡Tiempo detenido!</div>
+      <button class="btn-reset win" onclick="resetGame()">↩ JUGAR DE NUEVO</button>
+    </div>
+  </div>
+
+  <!-- =============================================
+       OVERLAY DE DERROTA
+  ============================================= -->
+  <div class="overlay" id="overlayLose">
+    <div class="overlay-content">
+      <div style="font-size:6rem; animation: trophy-bounce 0.6s both; filter:drop-shadow(0 0 24px rgba(255,60,110,0.8))">🔥</div>
+      <div class="overlay-title lose">¡GAME OVER!</div>
+      <div class="overlay-sub">ÁULA EN LLAMAS. ¡NO PUEDEN ESCAPAR!</div>
+      <button class="btn-reset lose" onclick="resetGame()">↩ INTENTAR DE NUEVO</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
